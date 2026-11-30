@@ -205,7 +205,7 @@ def to_unit_unclamped(phys, lo, hi, log_mask):
     return (x - lo2) / (hi2 - lo2)
 
 
-def build_patients(set_name, n, stats, seed):
+def build_patients(set_name, n, stats, seed, indices=None):
     """Test sims as eval_common-style patient dicts (x_avg, gt) -- same shape as
     eval_pretrained.py's build_patients, just factored out here to avoid importing
     that script (whose METHODS dict points at the other models' repos/runs)."""
@@ -216,7 +216,15 @@ def build_patients(set_name, n, stats, seed):
     vlv_std = w["Vlv"]["std"] + 1e-8
     hr_mean, hr_std = p["HR"]["mean"], p["HR"]["std"] + 1e-8
     man = json.load(open(DATA / set_name / "manifest.json"))["index"]
-    pick = sorted(np.random.default_rng(seed).choice(len(man), n, replace=False))
+    if indices is None:
+        pick = sorted(np.random.default_rng(seed).choice(len(man), n, replace=False))
+    else:
+        # Manifest positions, not seeds: the SMC runs record the position they were
+        # launched on, and n/seed are ignored so the case set is exactly reproducible.
+        pick = sorted(indices)
+        if max(pick) >= len(man):
+            raise SystemExit(f'--indices: {max(pick)} past end of {set_name} manifest '
+                             f'({len(man)} entries)')
     patients, files = [], {}
     for i in pick:
         e = man[i]
@@ -250,6 +258,10 @@ def main():
                          "W_PER_SET; use to reproduce an older single-w run")
     ap.add_argument("--routeA-beta", type=float, default=None,
                     help="force one beta for every set, overriding beta = w/W_LOFI")
+    ap.add_argument("--indices", default=None,
+                    help="comma-separated manifest positions to evaluate instead of a\n"
+                         "random --n subsample, for case-matched comparison against the\n"
+                         "SMC reference runs; --n and --seed are then ignored")
     ap.add_argument("--ckpt-ts", default=None,
                     help="override the METHODS entry's checkpoint_ts, e.g. "
                          "20261019-121007_calib_ep100, to evaluate a periodic SPIN/NPE "
@@ -273,6 +285,8 @@ def main():
                     help="write under <method>__<tag> instead of <method>, so a swept "
                          "w or beta does not overwrite the calibrated run")
     a = ap.parse_args()
+    idx_list = ([int(v) for v in a.indices.split(',') if v.strip() != '']
+                if a.indices else None)
 
     repo, run, ckpt = METHODS[a.method]
     if a.ckpt_ts:
@@ -418,7 +432,7 @@ def main():
                 bc, braw = beta_for_set(set_name)
                 setting["beta"] = float(a.routeA_beta if a.routeA_beta else bc)
                 setting["beta_unclipped"] = float(braw)
-        pats = build_patients(set_name, a.n, stats, a.seed)
+        pats = build_patients(set_name, a.n, stats, a.seed, idx_list)
         _, samples, accept = infer(pats, set_name)  # (N, n_samples, 24), physical units
         post_mean, post_std = samples.mean(1), samples.std(1)
         true = np.array([[pat["gt"][k] for k in keys] for pat in pats])

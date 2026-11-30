@@ -135,6 +135,12 @@ METHODS = {
     # ceiling, against 2.0 for the constrained arms. Two timestamps exist; 20261111-090855
     # is the complete one, so pass --ckpt-ts.
     "npe-gibbs-400nolip-lofihifi": ("cv-dann-sbi", "exp-gibbs-baseline_nestedsim-lofi_cvdannsbi-bnsf400-nolip", None),
+    # --cond-mode phi: the flow sees only the 180-d statistic the Gibbs posterior is
+    # defined on, not the full 809-d observation. The injected noise lives entirely in
+    # that subspace, so the discarded complement is a noiseless theta channel the
+    # encoder arms can read and this one cannot. Same bounded-nsf, same sn-ceiling 2.0
+    # and same metric as bnsf400, so the pair is a one-flag A/B on the conditioning.
+    "npe-gibbs-phicond400-lofihifi": ("cv-dann-sbi", "exp-gibbs-baseline_nestedsim-lofi_cvdannsbi-phicond400", None),
     "npe-gibbs-realptcal-lr3e4cos400-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-lr3e4cos400_nestedsim-lofi_cvdannsbi-bnsf400", None),
     # rank-32 Sigma_c (cor_r29_full_realpt, unprojected, refit at d_eff 180) on the
     # real-patient metric with the wide window: the one-variable test of the correction.

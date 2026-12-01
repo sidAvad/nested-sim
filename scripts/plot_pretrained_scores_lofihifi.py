@@ -185,6 +185,15 @@ METHODS_BINW = [
 # per-level W_PER_SET. Route A gets the matched single beta = w / W_LOFI = 0.3283 so it
 # keeps no per-level tempering advantage. The three methods with no tempering knob (SPIN
 # Path D, NPE+noise, Vanilla NPE) are unaffected and resolve to their own directories.
+# The phi-conditioned pair is realw-only: it has no per-bin or w=1.033 evals, so it goes
+# in its own list rather than METHODS_BINW, which the binw and binwscalar rosters share.
+METHODS_REALW = METHODS_BINW + [
+    ("realw-phicondA-ep100", "Gibbs NSF ep100, real-pt metric, phi-conditioned"),
+    ("realw-phicondA-ep600", "Gibbs NSF ep600, real-pt metric, phi-conditioned"),
+    ("realw-phicondB-ep100", "Gibbs NSF ep100, v2realcal metric, phi-conditioned"),
+    ("realw-phicondB-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned"),
+]
+
 REALW_OVERRIDE = {
     "binw-r32wide400-perbin": ("npe-gibbs-realptcal-r32wide-lofihifi", "wreal248_ep400"),
     "binw-r32wide-perbin": ("npe-gibbs-realptcal-r32wide-lofihifi", "wreal248_ep500"),
@@ -201,6 +210,10 @@ REALW_OVERRIDE = {
     "binw-lr29full-perbin": ("npe-gibbs-lr29full-lofihifi", "wreal248_ep800"),
     "binw-v2realcal-perbin": ("npe-gibbs-v2realcal-lofihifi", "wreal248_ep400"),
     "sun-routeA-lofihifi": ("sun-routeA-lofihifi", "wreal248"),
+    "realw-phicondA-ep100": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep100"),
+    "realw-phicondA-ep600": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep600"),
+    "realw-phicondB-ep100": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep100"),
+    "realw-phicondB-ep600": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep600"),
 }
 
 
@@ -523,7 +536,7 @@ def main():
     elif a.roster == "noise":
         METHODS, SUFFIX_OVERRIDE = METHODS_NOISE, NOISE_OVERRIDE
     elif a.roster == "realw":
-        METHODS, SUFFIX_OVERRIDE = METHODS_BINW, REALW_OVERRIDE
+        METHODS, SUFFIX_OVERRIDE = METHODS_REALW, REALW_OVERRIDE
     elif a.roster == "binwscalar":
         METHODS, SUFFIX_OVERRIDE = METHODS_BINW, SCALAR_OVERRIDE
     elif a.roster == "binw":

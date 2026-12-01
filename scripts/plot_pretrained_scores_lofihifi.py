@@ -531,6 +531,11 @@ def main():
                              "realw"])
     ap.add_argument("--out-sub", default="",
                     help="subfolder of scores_lofihifi to write into")
+    ap.add_argument("--latest-epoch-only", action="store_true",
+                    help="one row per model: of the arms whose labels differ only in "
+                         "their ep<N>, keep the largest N. The Pareto plot keeps all of "
+                         "them because its lines ARE the epoch trajectory; these bar "
+                         "charts are a snapshot, so a family contributes once.")
     ap.add_argument("--exclude", default="",
                     help="semicolon-separated substrings of the roster LABEL; matching "
                          "arms are dropped from the figures and the csv. Use the same "
@@ -556,6 +561,20 @@ def main():
         METHODS = [(m, lab) for m, lab in METHODS
                    if not any(e in lab for e in excl)]
         print(f"excluding {excl}\n  roster {before} -> {len(METHODS)} methods")
+    if a.latest_epoch_only:
+        import re as _re
+        best = {}
+        for m, lab in METHODS:
+            fam = _re.sub(r"\bep\d+", "ep*", lab)
+            ep = int((_re.search(r"\bep(\d+)", lab) or [0, "0"])[1])
+            if fam not in best or ep > best[fam][0]:
+                best[fam] = (ep, (m, lab))
+        keep = {id(v[1]) for v in best.values()}
+        before = len(METHODS)
+        METHODS = [ml for ml in METHODS if id(ml) in keep]
+        print(f"latest epoch only: roster {before} -> {len(METHODS)} methods")
+        for _m, lab in METHODS:
+            print(f"    {lab}")
     if a.out_sub:
         OUT_DIR = OUT_DIR / a.out_sub
     rows = gather(a.suffix)

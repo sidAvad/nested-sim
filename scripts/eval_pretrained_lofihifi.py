@@ -348,6 +348,8 @@ def main():
         pcw = {k: d[k] for k in d.files if k.endswith("_test")}
         pcw_rate = {k[:-5]: d[k] for k in d.files if k.endswith("_test_rate")}
         q_dof = int(d["q"]) if "q" in d.files else int(d["d_eff"])
+        # the table's w values live in ITS metric's units, same as W_TRUTH's
+        pcw_deff = int(d["d_eff"]) if "d_eff" in d.files else None
         print(f"  per-case w from {a.percase_w}: "
               + ", ".join(f"{k} n={len(v)} median {np.median(v):.3f}"
                           for k, v in pcw.items()))
@@ -384,6 +386,14 @@ def main():
                 raise SystemExit(f"no flow_net.pt under {gibbs_ckpt}")
         print(f"  gibbs ckpt {gibbs_ckpt}")
         enc, flow, wemb, _, _ = eg.load_gibbs_models(gibbs_ckpt, device)
+        if pcw is not None and pcw_deff is not None:
+            ck_deff = int(json.load(open(gibbs_ckpt / "gibbs_metric.json"))["d_eff"])
+            if pcw_deff != ck_deff:
+                raise SystemExit(
+                    f"--percase-w table was built at d_eff={pcw_deff} but this run's "
+                    f"metric has d_eff={ck_deff}. Per-case w is in its own metric's "
+                    f"units (w is defined by E||r||^2_M = d_eff/w), so the two are not "
+                    f"interchangeable -- rebuild the table under this metric.")
         w_for = lambda s_: clamp_w_to_window(  # noqa: E731
             a.gibbs_w if a.gibbs_w else w_truth_for(s_, gibbs_ckpt), gibbs_ckpt)
 

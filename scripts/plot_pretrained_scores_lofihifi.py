@@ -531,6 +531,11 @@ def main():
                              "realw"])
     ap.add_argument("--out-sub", default="",
                     help="subfolder of scores_lofihifi to write into")
+    ap.add_argument("--exclude", default="",
+                    help="semicolon-separated substrings of the roster LABEL; matching "
+                         "arms are dropped from the figures and the csv. Use the same "
+                         "list plot_lofi_hifi_pareto.py is given so the bar charts and "
+                         "the Pareto show one roster and the values are comparable.")
     a = ap.parse_args()
     global METHODS, SUFFIX_OVERRIDE, OUT_DIR
     if a.roster == "percase":
@@ -545,6 +550,12 @@ def main():
         METHODS, SUFFIX_OVERRIDE = METHODS_BINW, SCALAR_OVERRIDE
     elif a.roster == "binw":
         METHODS, SUFFIX_OVERRIDE = METHODS_BINW, BINW_OVERRIDE
+    excl = tuple(e.strip() for e in a.exclude.split(";") if e.strip())
+    if excl:
+        before = len(METHODS)
+        METHODS = [(m, lab) for m, lab in METHODS
+                   if not any(e in lab for e in excl)]
+        print(f"excluding {excl}\n  roster {before} -> {len(METHODS)} methods")
     if a.out_sub:
         OUT_DIR = OUT_DIR / a.out_sub
     rows = gather(a.suffix)

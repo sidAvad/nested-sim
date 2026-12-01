@@ -147,13 +147,48 @@ METHODS = {
     "npe-gibbs-realptcal-r32wide-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-r32wide_nestedsim-lofi_cvdannsbi-bnsf800", None),
 }
 
-# Per-level Gibbs tolerance, from the truth-anchored calibration (2026-11-16): one lofi
-# simulation at the known theta, 499/500 calibration draws per level, metric frozen at
-# ell=26.1327, d_eff=180. lofi_test is w=7.5539 by construction -- its noise IS the
-# training noise -- while the high-fidelity levels' extra physics makes the achievable
-# residual larger and so the tolerance looser.
+# Per-level Gibbs tolerance, truth-anchored: one lofi simulation at the known theta, so
+# w = d_eff / mean ||x - f(theta_true)||^2_M needs no estimator and no bank.
+#
+# Keyed by the METRIC as well as the level. w is defined by E||r||^2_M = d_eff/w, so both
+# sides move with M and the same observation has a different w under a different metric.
+# The baseline row's original comment already said "metric frozen at ell=26.1327,
+# d_eff=180", but the lookup was keyed on the level alone, so every hifi-calibrated arm
+# was silently tempered at the baseline metric's numbers -- out by ~1.6x for the
+# v2realcal metric. Unknown metrics now raise instead of defaulting.
+#
+# lofi_test is NOT truth-anchored: its observations are clean f(theta), so there is no
+# misspecification to anchor against and any w is a legitimate conditioning value. The
+# entry is a convention -- the w the flow was trained around (that metric's w_hat) --
+# and is the one number here that is chosen rather than measured.
 W_LOFI = 7.5539
-W_PER_SET = {"lofi_test": W_LOFI, "hifi_v2_test": 1.033, "hifi_v2strong_test": 0.565}
+
+W_TRUTH = {
+    # (round(ell, 4), d_eff) -> {level: w}
+    # baseline / real-patient metric. 499/500 calibration draws per level (2026-11-16).
+    # A later 300-case rerun off the test manifest gave 0.981 and 0.665; the gap is
+    # sample noise on a heavy-tailed mean (248 vs median 34), not a correction, so the
+    # larger original calibration is kept.
+    (26.1327, 180): {"lofi_test": W_LOFI, "hifi_v2_test": 1.033, "hifi_v2strong_test": 0.565},
+    # v2realcal / hifi_v2-calibrated metric. w_truth_anchored.py, 300 cases, 0 failed.
+    (30.8602, 156): {"lofi_test": 1.8626, "hifi_v2_test": 0.6286, "hifi_v2strong_test": 0.4307},
+}
+
+# Route A has no Gibbs metric of its own, so its beta mapping stays on the baseline row.
+W_PER_SET = W_TRUTH[(26.1327, 180)]
+
+
+def w_truth_for(set_name, ckpt_dir):
+    """Truth-anchored w for this level under the metric the checkpoint carries."""
+    meta = json.load(open(Path(ckpt_dir) / "gibbs_metric.json"))
+    key = (round(float(meta["ell"]), 4), int(meta["d_eff"]))
+    if key not in W_TRUTH:
+        raise SystemExit(
+            f"no truth-anchored w table for metric (ell={key[0]}, d_eff={key[1]}) from "
+            f"{ckpt_dir}.\nMeasure it with w_truth_anchored.py and add a row to W_TRUTH, "
+            f"or pass --gibbs-w explicitly. Falling back to another metric's w would "
+            f"temper against a quantity measured in different units.")
+    return W_TRUTH[key][set_name]
 
 # Route A's beta is the exponent on the same low-fidelity likelihood that w scales, so the
 # two tempering knobs map onto each other as beta = w / W_LOFI: at w = W_LOFI the Gibbs
@@ -350,7 +385,7 @@ def main():
         print(f"  gibbs ckpt {gibbs_ckpt}")
         enc, flow, wemb, _, _ = eg.load_gibbs_models(gibbs_ckpt, device)
         w_for = lambda s_: clamp_w_to_window(  # noqa: E731
-            a.gibbs_w if a.gibbs_w else W_PER_SET[s_], gibbs_ckpt)
+            a.gibbs_w if a.gibbs_w else w_truth_for(s_, gibbs_ckpt), gibbs_ckpt)
 
         def logw_for(s_):
             if pcw is None or s_ not in pcw:

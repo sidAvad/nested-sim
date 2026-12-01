@@ -189,9 +189,11 @@ METHODS_BINW = [
 # in its own list rather than METHODS_BINW, which the binw and binwscalar rosters share.
 METHODS_REALW = METHODS_BINW + [
     ("realw-phicondA-ep100", "Gibbs NSF ep100, real-pt metric, phi-conditioned"),
-    ("realw-phicondA-ep600", "Gibbs NSF ep600, real-pt metric, phi-conditioned"),
+    ("realw-phicondA-ep500", "Gibbs NSF ep500, real-pt metric, phi-conditioned"),
+    ("realw-phicondA-ep800", "Gibbs NSF ep800, real-pt metric, phi-conditioned"),
     ("realw-phicondB-ep100", "Gibbs NSF ep100, v2realcal metric, phi-conditioned"),
-    ("realw-phicondB-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned"),
+    ("realw-phicondB-ep500", "Gibbs NSF ep500, v2realcal metric, phi-conditioned"),
+    ("realw-phicondB-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned"),
 ]
 
 REALW_OVERRIDE = {
@@ -211,9 +213,11 @@ REALW_OVERRIDE = {
     "binw-v2realcal-perbin": ("npe-gibbs-v2realcal-lofihifi", "wreal248_ep400"),
     "sun-routeA-lofihifi": ("sun-routeA-lofihifi", "wreal248"),
     "realw-phicondA-ep100": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep100"),
-    "realw-phicondA-ep600": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep600"),
+    "realw-phicondA-ep500": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep500"),
+    "realw-phicondA-ep800": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep800"),
     "realw-phicondB-ep100": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep100"),
-    "realw-phicondB-ep600": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep600"),
+    "realw-phicondB-ep500": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep500"),
+    "realw-phicondB-ep800": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep800"),
 }
 
 

@@ -563,15 +563,17 @@ def main():
         print(f"excluding {excl}\n  roster {before} -> {len(METHODS)} methods")
     if a.latest_epoch_only:
         import re as _re
+        # keyed by index, not by the tuple: re-packing (m, lab) makes a new object, so
+        # an identity test against the list element never matches.
         best = {}
-        for m, lab in METHODS:
+        for i, (m, lab) in enumerate(METHODS):
             fam = _re.sub(r"\bep\d+", "ep*", lab)
             ep = int((_re.search(r"\bep(\d+)", lab) or [0, "0"])[1])
             if fam not in best or ep > best[fam][0]:
-                best[fam] = (ep, (m, lab))
-        keep = {id(v[1]) for v in best.values()}
+                best[fam] = (ep, i)
+        keep = {v[1] for v in best.values()}
         before = len(METHODS)
-        METHODS = [ml for ml in METHODS if id(ml) in keep]
+        METHODS = [ml for i, ml in enumerate(METHODS) if i in keep]
         print(f"latest epoch only: roster {before} -> {len(METHODS)} methods")
         for _m, lab in METHODS:
             print(f"    {lab}")

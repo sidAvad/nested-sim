@@ -141,6 +141,15 @@ METHODS = {
     # encoder arms can read and this one cannot. Same bounded-nsf, same sn-ceiling 2.0
     # and same metric as bnsf400, so the pair is a one-flag A/B on the conditioning.
     "npe-gibbs-phicond400-lofihifi": ("cv-dann-sbi", "exp-gibbs-baseline_nestedsim-lofi_cvdannsbi-phicond400", None),
+    # phi-conditioned to 800 epochs. phicond400 was still improving at its stop, so this
+    # locates where the phi information bound actually sits. --sn-ceiling is inert under
+    # cond-mode phi (no encoder is built), so the "-c10" in the run name is vestigial and
+    # this is architecturally identical to phicond400 -- the real variable is the epochs.
+    "npe-gibbs-phicond-c10-lofihifi": ("cv-dann-sbi", "exp-gibbs-phicond-c10_nestedsim-lofi_cvdannsbi-bnsf800", "20261130-173806"),
+    # the same, on the hifi_v2-calibrated metric (ell 30.86, d_eff 156). W_TRUTH resolves
+    # its w from the checkpoint, so this is tempered at 0.6286 rather than the baseline
+    # metric's 1.033 -- which is also the w the matching SMC campaign targets.
+    "npe-gibbs-v2realcal-phicond-c10-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-c10_nestedsim-lofi_cvdannsbi-bnsf800", "20261130-173816"),
     "npe-gibbs-realptcal-lr3e4cos400-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-lr3e4cos400_nestedsim-lofi_cvdannsbi-bnsf400", None),
     # rank-32 Sigma_c (cor_r29_full_realpt, unprojected, refit at d_eff 180) on the
     # real-patient metric with the wide window: the one-variable test of the correction.

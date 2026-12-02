@@ -150,6 +150,15 @@ METHODS = {
     # its w from the checkpoint, so this is tempered at 0.6286 rather than the baseline
     # metric's 1.033 -- which is also the w the matching SMC campaign targets.
     "npe-gibbs-v2realcal-phicond-c10-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-c10_nestedsim-lofi_cvdannsbi-bnsf800", "20261130-173816"),
+    # The narrowed-window trio. The window rule is w_hat/10 .. 10*w_hat, which put 69% of
+    # arm A's draws and 38% of B's above w_nn = 3.21 -- the temperature at which the
+    # injected noise equals the distance to the nearest OTHER sim, so phi still identifies
+    # it and the flow can memorise the pair. [0.1, 3] removes that regime and raises the
+    # share of draws within 3x of the deployment w from 48% to 65%. Only valid to evaluate
+    # for w <= 3; above that these arms extrapolate outside their training window.
+    "npe-gibbs-realptcal-phicond-w3-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-phicond-w01to3_nestedsim-lofi_cvdannsbi-bnsf800", "20261201-212028"),
+    "npe-gibbs-v2realcal-phicond-w3-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-w01to3_nestedsim-lofi_cvdannsbi-bnsf800", "20261201-212028"),
+    "npe-gibbs-v2realcal-phicond-w3-drop01-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-w01to3-drop01_nestedsim-lofi_cvdannsbi-bnsf800", "20261201-212028"),
     "npe-gibbs-realptcal-lr3e4cos400-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-lr3e4cos400_nestedsim-lofi_cvdannsbi-bnsf400", None),
     # rank-32 Sigma_c (cor_r29_full_realpt, unprojected, refit at d_eff 180) on the
     # real-patient metric with the wide window: the one-variable test of the correction.

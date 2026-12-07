@@ -106,7 +106,7 @@ def write_batch(set_dir, b, recs, first_index):
     json.dump(idx, open(set_dir / f".batch_{b:04d}.index.json", "w"))
 
 
-def manifest(set_dir, level, simulator, git_hash, n_failed):
+def manifest(set_dir, level, simulator, git_hash, n_failed, seed_offset=0):
     idx = []
     for p in sorted(set_dir.glob(".batch_*.index.json")):
         idx += json.load(open(p))
@@ -118,11 +118,14 @@ def manifest(set_dir, level, simulator, git_hash, n_failed):
            "alpha": 0.0 if level is None else 1.0, "measurement_model": "off",
            "phi_priors_toml": priors, "git_hash": git_hash,
            "solver": {k: getattr(SETTINGS, k) for k in ("method", "rtol", "atol", "ss_tol", "max_rhs_per_beat")}}
+    cfg["seed_offset"] = seed_offset
+    cfg["seed_first"] = int(idx[0]["seed"]) if idx else None
+    cfg["seed_last"] = int(idx[-1]["seed"]) if idx else None
     json.dump({"index": idx, "n_sims": len(idx), "n_failed": n_failed, "config": cfg},
               open(set_dir / "manifest.json", "w"), indent=1)
 
 
-def run_set(out, name, kind, n, workers, git_hash):
+def run_set(out, name, kind, n, workers, git_hash, seed_offset=0):
     """Generate n successful sims for one kind ('train', 'target_*', or 'test' = 3 paired sets)."""
     names = ["lofi_test", "hifi_v2_test", "hifi_v2strong_test"] if kind == "test" else [name]
     dirs = [out / s for s in names]
@@ -135,7 +138,11 @@ def run_set(out, name, kind, n, workers, git_hash):
             target = min(BATCH, n - b * BATCH)
             if all((d / f"batch_{b:04d}.h5").exists() for d in dirs):
                 continue
-            seed_next = SEED_BASE[kind] + b * BATCH * 4  # 4x headroom per batch for failures
+            # theta is a deterministic function of the seed (sample_theta_benchmark on a
+            # seeded rng) and the low-fi solve is deterministic given theta, so seed ->
+            # sim is a bijection: re-running with the same seeds REPRODUCES a set rather
+            # than extending it. seed_offset moves a new run into unused seed space.
+            seed_next = SEED_BASE[kind] + seed_offset + b * BATCH * 4  # 4x headroom for failures
             recs = []
             while len(recs) < target:  # oversample to replace failures
                 want = int((target - len(recs)) * 1.1) + 8
@@ -152,7 +159,8 @@ def run_set(out, name, kind, n, workers, git_hash):
                   flush=True)
     for d, s in zip(dirs, names):
         level = None if s.startswith("lofi") else ("v2strong" if "v2strong" in s else "v2")
-        manifest(d, level, "lofi" if level is None else "hifi", git_hash, n_failed)
+        manifest(d, level, "lofi" if level is None else "hifi", git_hash, n_failed,
+                 seed_offset)
 
 
 def main():
@@ -164,16 +172,22 @@ def main():
     ap.add_argument("--n-target", type=int, default=90_000)
     ap.add_argument("--sets", default="all", help="comma list of: test,target_v2,target_v2strong,train")
     ap.add_argument("--workers", type=int, default=240)
+    ap.add_argument("--seed-offset", type=int, default=0,
+                    help="added to SEED_BASE[kind], to generate sims DISJOINT from an "
+                         "existing set rather than reproducing it. A set of N sims "
+                         "consumes ceil(N/BATCH)*BATCH*4 seeds, so offset past that. "
+                         "0 (default) reproduces the original behaviour exactly.")
     a = ap.parse_args()
     out = Path(a.out).expanduser()
     sets = ["test", "target_v2", "target_v2strong", "train"] if a.sets == "all" else a.sets.split(",")
     for s in sets:
         if s == "test":
-            run_set(out, "test", "test", a.n_test, a.workers, a.git_hash)
+            run_set(out, "test", "test", a.n_test, a.workers, a.git_hash, a.seed_offset)
         elif s == "train":
-            run_set(out, "lofi_train", "train", a.n_train, a.workers, a.git_hash)
+            run_set(out, "lofi_train", "train", a.n_train, a.workers, a.git_hash, a.seed_offset)
         else:
-            run_set(out, f"hifi_{s.split('_', 1)[1]}_target", s, a.n_target, a.workers, a.git_hash)
+            run_set(out, f"hifi_{s.split('_', 1)[1]}_target", s, a.n_target, a.workers, a.git_hash,
+                    a.seed_offset)
     print("done", flush=True)
 
 

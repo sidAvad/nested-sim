@@ -205,6 +205,10 @@ METHODS_REALW = METHODS_BINW + [
     # them the plain label is a prefix of the FiLM one, so dropping either drops all three.
     ("realw-bins20-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins (no FiLM, no correction)"),
     ("realw-bins20film-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins + FiLM (no correction)"),
+    # ep400 as well as ep800: val is flat from ~ep400 while the gap keeps widening, so
+    # the pair tests whether the second half of training costs anything on the score.
+    # Same label stem, so family_of() joins them into one trajectory.
+    ("realw-bins20filmr29-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, 20 bins + FiLM + rank-29 Sigma_c"),
     ("realw-bins20filmr29-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins + FiLM + rank-29 Sigma_c"),
     ("realw-phiBw3d-ep100", "Gibbs NSF ep100, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
     ("realw-phiBw3d-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
@@ -234,6 +238,7 @@ REALW_OVERRIDE = {
     "realw-phicondB-ep800": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep800"),
     "realw-bins20-ep800": ("npe-gibbs-v2realcal-phicond-bins20-lofihifi", "wreal248_ep800"),
     "realw-bins20film-ep800": ("npe-gibbs-v2realcal-phicond-bins20-film-lofihifi", "wreal248_ep800"),
+    "realw-bins20filmr29-ep400": ("npe-gibbs-v2realcal-phicond-bins20-film-r29-lofihifi", "wreal248_ep400"),
     "realw-bins20filmr29-ep800": ("npe-gibbs-v2realcal-phicond-bins20-film-r29-lofihifi", "wreal248_ep800"),
     "realw-phiAw3-ep100": ("npe-gibbs-realptcal-phicond-w3-lofihifi", "wreal248_ep100"),
     "realw-phiAw3-ep400": ("npe-gibbs-realptcal-phicond-w3-lofihifi", "wreal248_ep400"),

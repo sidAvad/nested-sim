@@ -201,8 +201,10 @@ METHODS_REALW = METHODS_BINW + [
     # bins 20 trio, ep800 only: one row per model, the final checkpoint.
     # "phi-conditioned" spelled in full: short() keys its phi branch on that exact
     # string, and an abbreviation drops these onto the plain v2realcal labels.
-    ("realw-bins20-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins"),
-    ("realw-bins20film-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins + FiLM"),
+    # The parenthetical tails are load-bearing: --exclude matches substrings, and without
+    # them the plain label is a prefix of the FiLM one, so dropping either drops all three.
+    ("realw-bins20-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins (no FiLM, no correction)"),
+    ("realw-bins20film-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins + FiLM (no correction)"),
     ("realw-bins20filmr29-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins + FiLM + rank-29 Sigma_c"),
     ("realw-phiBw3d-ep100", "Gibbs NSF ep100, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
     ("realw-phiBw3d-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),

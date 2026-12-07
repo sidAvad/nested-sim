@@ -159,6 +159,14 @@ METHODS = {
     "npe-gibbs-realptcal-phicond-w3-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-phicond-w01to3_nestedsim-lofi_cvdannsbi-bnsf800", "20261201-212028"),
     "npe-gibbs-v2realcal-phicond-w3-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-w01to3_nestedsim-lofi_cvdannsbi-bnsf800", "20261201-212028"),
     "npe-gibbs-v2realcal-phicond-w3-drop01-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-w01to3-drop01_nestedsim-lofi_cvdannsbi-bnsf800", "20261201-212028"),
+    # bins 10 -> 20 on the v2realcal (hifi-calibrated) metric, default wide window
+    # [0.186, 18.63], so these are directly comparable to phicond-c10, which differs in
+    # nothing but --nsf-bins. -film adds the multiplicative w gate; -r29 adds the rank-29
+    # Sigma_c refit in that metric's own 156-dim space (NOT the 180-dim realpt rank-32
+    # file, which cannot load against a d_eff 156 metric).
+    "npe-gibbs-v2realcal-phicond-bins20-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-bins20_nestedsim-lofi_cvdannsbi-bnsf800", "20261204-181209"),
+    "npe-gibbs-v2realcal-phicond-bins20-film-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-bins20-film_nestedsim-lofi_cvdannsbi-bnsf800", "20261204-181209"),
+    "npe-gibbs-v2realcal-phicond-bins20-film-r29-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-bins20-film-r29_nestedsim-lofi_cvdannsbi-bnsf800", "20261204-181209"),
     "npe-gibbs-realptcal-lr3e4cos400-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-lr3e4cos400_nestedsim-lofi_cvdannsbi-bnsf400", None),
     # rank-32 Sigma_c (cor_r29_full_realpt, unprojected, refit at d_eff 180) on the
     # real-patient metric with the wide window: the one-variable test of the correction.

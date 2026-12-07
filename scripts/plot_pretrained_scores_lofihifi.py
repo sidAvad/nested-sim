@@ -198,6 +198,10 @@ METHODS_REALW = METHODS_BINW + [
     ("realw-phiAw3-ep400", "Gibbs NSF ep400, real-pt metric, phi-conditioned, w window [0.1, 3]"),
     ("realw-phiBw3-ep100", "Gibbs NSF ep100, v2realcal metric, phi-conditioned, w window [0.1, 3]"),
     ("realw-phiBw3-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, w window [0.1, 3]"),
+    # bins 20 trio, ep800 only: one row per model, the final checkpoint.
+    ("realw-bins20-ep800", "Gibbs NSF ep800, v2realcal metric, phi-cond, 20 bins"),
+    ("realw-bins20film-ep800", "Gibbs NSF ep800, v2realcal metric, phi-cond, 20 bins + FiLM"),
+    ("realw-bins20filmr29-ep800", "Gibbs NSF ep800, v2realcal metric, phi-cond, 20 bins + FiLM + rank-29"),
     ("realw-phiBw3d-ep100", "Gibbs NSF ep100, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
     ("realw-phiBw3d-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
 ]
@@ -224,6 +228,9 @@ REALW_OVERRIDE = {
     "realw-phicondB-ep100": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep100"),
     "realw-phicondB-ep500": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep500"),
     "realw-phicondB-ep800": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep800"),
+    "realw-bins20-ep800": ("npe-gibbs-v2realcal-phicond-bins20-lofihifi", "wreal248_ep800"),
+    "realw-bins20film-ep800": ("npe-gibbs-v2realcal-phicond-bins20-film-lofihifi", "wreal248_ep800"),
+    "realw-bins20filmr29-ep800": ("npe-gibbs-v2realcal-phicond-bins20-film-r29-lofihifi", "wreal248_ep800"),
     "realw-phiAw3-ep100": ("npe-gibbs-realptcal-phicond-w3-lofihifi", "wreal248_ep100"),
     "realw-phiAw3-ep400": ("npe-gibbs-realptcal-phicond-w3-lofihifi", "wreal248_ep400"),
     "realw-phiBw3-ep100": ("npe-gibbs-v2realcal-phicond-w3-lofihifi", "wreal248_ep100"),

@@ -210,6 +210,11 @@ METHODS_REALW = METHODS_BINW + [
     # Same label stem, so family_of() joins them into one trajectory.
     ("realw-bins20filmr29-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, 20 bins + FiLM + rank-29 Sigma_c"),
     ("realw-bins20filmr29-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, 20 bins + FiLM + rank-29 Sigma_c"),
+    # the correction with nothing else: 10 bins, concat w. Against bins20filmr29 above it
+    # says whether the bins/FiLM capacity still earns anything once Sigma_c is enriched.
+    # The parenthetical tail is load-bearing for --exclude, as above.
+    ("realw-phicondBr29-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
+    ("realw-phicondBr29-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
     ("realw-phiBw3d-ep100", "Gibbs NSF ep100, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
     ("realw-phiBw3d-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
 ]
@@ -229,6 +234,8 @@ REALW_OVERRIDE = {
     "binw-film-perbin": ("npe-gibbs-realptcal-r29film3e4-lofihifi", "wreal248_ep600"),
     "binw-lr29full-perbin": ("npe-gibbs-lr29full-lofihifi", "wreal248_ep800"),
     "binw-v2realcal-perbin": ("npe-gibbs-v2realcal-lofihifi", "wreal248_ep400"),
+    "realw-phicondBr29-ep400": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep400"),
+    "realw-phicondBr29-ep800": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep800"),
     "sun-routeA-lofihifi": ("sun-routeA-lofihifi", "wreal248"),
     "realw-phicondA-ep100": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep100"),
     "realw-phicondA-ep500": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep500"),

@@ -167,6 +167,10 @@ METHODS = {
     "npe-gibbs-v2realcal-phicond-bins20-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-bins20_nestedsim-lofi_cvdannsbi-bnsf800", "20261204-181209"),
     "npe-gibbs-v2realcal-phicond-bins20-film-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-bins20-film_nestedsim-lofi_cvdannsbi-bnsf800", "20261204-181209"),
     "npe-gibbs-v2realcal-phicond-bins20-film-r29-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-bins20-film-r29_nestedsim-lofi_cvdannsbi-bnsf800", "20261204-181209"),
+    # the rank-29 correction ALONE: 10 bins and concat w, i.e. phicond-c10 plus nothing
+    # but --correction. Isolates the correction from the bins/FiLM capacity the
+    # bins20-film-r29 arm also carries.
+    "npe-gibbs-v2realcal-phicond-r29-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-r29_nestedsim-lofi_cvdannsbi-bnsf800", "20261207-111148"),
     "npe-gibbs-realptcal-lr3e4cos400-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-lr3e4cos400_nestedsim-lofi_cvdannsbi-bnsf400", None),
     # rank-32 Sigma_c (cor_r29_full_realpt, unprojected, refit at d_eff 180) on the
     # real-patient metric with the wide window: the one-variable test of the correction.

@@ -171,6 +171,20 @@ METHODS = {
     # but --correction. Isolates the correction from the bins/FiLM capacity the
     # bins20-film-r29 arm also carries.
     "npe-gibbs-v2realcal-phicond-r29-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-r29_nestedsim-lofi_cvdannsbi-bnsf800", "20261207-111148"),
+    # The 3M-sim pair: the same two recipes as phicond-c10 and phicond-r29 (v2realcal
+    # metric, 10 bins, concat w, sn-ceiling 10) retrained on 2.985M lofi sims instead of
+    # 980k. Both carry epoch0100.. snapshots and are still training, so target an epoch
+    # with --gibbs-epoch rather than taking the final weights. Note an epoch is 3x the
+    # gradient steps here (5830 batches vs 1914), so epoch-matching these against the
+    # 980k runs is not step-matching them.
+    "npe-gibbs-v2realcal-phicond-r29-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-r29-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-153339"),
+    "npe-gibbs-v2realcal-phicond-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-153344"),
+    # Batch-scaling control: phicond-c10's recipe at 980k sims with only --batch-size
+    # 2048 and --lr 4e-4 changed (linear lr scaling off BS 512 / 1e-4). Reached ep800 in
+    # 6.9h against 19.6h, so the question this answers is whether the posterior survives
+    # the speedup -- its own val_nll plateaued early (best 34.418 @ ep554 vs 34.335 @
+    # ep793 for BS 512), which is a weaker signal than the posterior score.
+    "npe-gibbs-v2realcal-phicond-c10-bs2048-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-c10-bs2048_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-160914"),
     "npe-gibbs-realptcal-lr3e4cos400-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-lr3e4cos400_nestedsim-lofi_cvdannsbi-bnsf400", None),
     # rank-32 Sigma_c (cor_r29_full_realpt, unprojected, refit at d_eff 180) on the
     # real-patient metric with the wide window: the one-variable test of the correction.

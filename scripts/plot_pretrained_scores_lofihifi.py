@@ -222,6 +222,11 @@ METHODS_REALW = METHODS_BINW + [
     # not as equal training.
     ("realw-phicondB-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned"),
     ("realw-phicondBr29-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
+    # ep600 on 980k is the STEP-matched partner of 3M ep200: 600*1914 = 1.148M steps
+    # against 200*5830 = 1.166M, 1.5% apart. This is the pair that isolates data scale
+    # from training length; the ep200 pair above conflates them.
+    ("realw-phicondB-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned"),
+    ("realw-phicondBr29-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
     ("realw-phicondB3M-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, 3M sims"),
     ("realw-phicondB3Mr29-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, rank-29 Sigma_c, 3M sims"),
     # Batch-scaling control: the phicondB recipe at BS 2048 / lr 4e-4, 980k sims, ep800.
@@ -261,6 +266,8 @@ REALW_OVERRIDE = {
     "realw-bins20filmr29-ep800": ("npe-gibbs-v2realcal-phicond-bins20-film-r29-lofihifi", "wreal248_ep800"),
     "realw-phicondB-ep200": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep200"),
     "realw-phicondBr29-ep200": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep200"),
+    "realw-phicondB-ep600": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep600"),
+    "realw-phicondBr29-ep600": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep600"),
     "realw-phicondB3M-ep200": ("npe-gibbs-v2realcal-phicond-3M-lofihifi", "wreal248_ep200"),
     "realw-phicondB3Mr29-ep200": ("npe-gibbs-v2realcal-phicond-r29-3M-lofihifi", "wreal248_ep200"),
     "realw-phicondB-bs2048-ep800": ("npe-gibbs-v2realcal-phicond-c10-bs2048-lofihifi", "wreal248_ep800"),

@@ -57,6 +57,12 @@ STATS_PATH = DATA / "lofi_train/norm_stats.json"
 METHODS = {
     "npe-baseline-lofihifi": ("cv-dann-sbi", "exp-npe-baseline_nestedsim-lofihifi_cvdannsbi", None),
     "npe-noise-lofihifi": ("cv-dann-sbi", "exp-npe-noise-baseline_nestedsim-lofihifi_cvdannsbi_300k400ep", None),
+    # The same 11dB-noise recipe at 980k sims / 100 epochs, against npe-noise-lofihifi's
+    # 300k / 400. Not a clean data-scale A/B -- 191k gradient steps against 234k, 18%
+    # fewer -- but close enough in steps that a large move is attributable to the data.
+    # It exists to test whether a misspecification-blind baseline converts extra
+    # simulation budget into hifi skill, or only into lofi skill.
+    "npe-noise-980k-lofihifi": ("cv-dann-sbi", "exp-npe-noise-baseline_nestedsim-lofihifi_cvdannsbi", None),
     "spin-pathD-lofihifi": ("cv-sbi-spin", "exp-v3d_spin_nestedsim-lofihifi_300ksims-3kreal-400ep", None),
     "spin-pathA-lofihifi": ("cv-sbi-spin", "exp-v3d_spin_nestedsim-lofihifi_300ksims-3kreal-400ep", None),
     "npe-gibbs-lofihifi": ("cv-dann-sbi", "exp-gibbs-baseline_nestedsim-lofi_cvdannsbi_300k", None),

@@ -215,6 +215,18 @@ METHODS_REALW = METHODS_BINW + [
     # The parenthetical tail is load-bearing for --exclude, as above.
     ("realw-phicondBr29-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
     ("realw-phicondBr29-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
+    # 3M vs 980k sims, both recipes, at the epoch the 3M runs have reached. The 980k
+    # ep200 rows are the epoch-matched reference, and they are NOT step-matched: an epoch
+    # on 2.985M sims is 5830 batches against 1914, so 3M ep200 has taken ~3x the gradient
+    # steps of 980k ep200. Read the pair as "same number of passes over a 3x larger set",
+    # not as equal training.
+    ("realw-phicondB-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned"),
+    ("realw-phicondBr29-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
+    ("realw-phicondB3M-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, 3M sims"),
+    ("realw-phicondB3Mr29-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, rank-29 Sigma_c, 3M sims"),
+    # Batch-scaling control: the phicondB recipe at BS 2048 / lr 4e-4, 980k sims, ep800.
+    # Compare against realw-phicondB-ep800, which differs in nothing else.
+    ("realw-phicondB-bs2048-ep800", "Gibbs NSF ep800, v2realcal metric, phi-conditioned, batch 2048"),
     ("realw-phiBw3d-ep100", "Gibbs NSF ep100, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
     ("realw-phiBw3d-ep400", "Gibbs NSF ep400, v2realcal metric, phi-conditioned, w window [0.1, 3], dropout 0.1"),
 ]
@@ -247,6 +259,11 @@ REALW_OVERRIDE = {
     "realw-bins20film-ep800": ("npe-gibbs-v2realcal-phicond-bins20-film-lofihifi", "wreal248_ep800"),
     "realw-bins20filmr29-ep400": ("npe-gibbs-v2realcal-phicond-bins20-film-r29-lofihifi", "wreal248_ep400"),
     "realw-bins20filmr29-ep800": ("npe-gibbs-v2realcal-phicond-bins20-film-r29-lofihifi", "wreal248_ep800"),
+    "realw-phicondB-ep200": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep200"),
+    "realw-phicondBr29-ep200": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep200"),
+    "realw-phicondB3M-ep200": ("npe-gibbs-v2realcal-phicond-3M-lofihifi", "wreal248_ep200"),
+    "realw-phicondB3Mr29-ep200": ("npe-gibbs-v2realcal-phicond-r29-3M-lofihifi", "wreal248_ep200"),
+    "realw-phicondB-bs2048-ep800": ("npe-gibbs-v2realcal-phicond-c10-bs2048-lofihifi", "wreal248_ep800"),
     "realw-phiAw3-ep100": ("npe-gibbs-realptcal-phicond-w3-lofihifi", "wreal248_ep100"),
     "realw-phiAw3-ep400": ("npe-gibbs-realptcal-phicond-w3-lofihifi", "wreal248_ep400"),
     "realw-phiBw3-ep100": ("npe-gibbs-v2realcal-phicond-w3-lofihifi", "wreal248_ep100"),

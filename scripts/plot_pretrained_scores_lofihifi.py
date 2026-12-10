@@ -52,6 +52,10 @@ METHODS = [
     ("spin-singleflow-lofihifi", "SPIN single-flow (mixup)"),
     ("npe-dann-lofihifi", "NPE + WDGRL DANN"),
     ("npe-noise-lofihifi", "NPE + 11dB noise"),
+    # The same recipe at the Gibbs arms' budget: 980k sims / 800 epochs against 300k /
+    # 400. Kept as its own row rather than replacing the 300k one -- the pair is the
+    # result (budget buys lofi skill and costs hifi calibration), not either point alone.
+    ("npe-noise-980k800-lofihifi", "NPE + 11dB noise, 980k 800ep"),
     ("npe-baseline-lofihifi", "Vanilla NPE"),
 ]
 # Per-case-tempering roster. The realistic-calibrated runs are the matched arms for
@@ -71,6 +75,10 @@ METHODS_PERCASE = [
     ("pcwthmarg-realcal-ep800", "Gibbs ep800, per-case w (theta-sub, marginalised)"),
     ("pcw-routeA", "Sun et al. Route A MDN (per-case beta)"),
     ("npe-noise-lofihifi", "NPE + 11dB noise"),
+    # The same recipe at the Gibbs arms' budget: 980k sims / 800 epochs against 300k /
+    # 400. Kept as its own row rather than replacing the 300k one -- the pair is the
+    # result (budget buys lofi skill and costs hifi calibration), not either point alone.
+    ("npe-noise-980k800-lofihifi", "NPE + 11dB noise, 980k 800ep"),
     ("spin-pathD-lofihifi", "SPIN dual-flow, Path D"),
     ("npe-baseline-lofihifi", "Vanilla NPE"),
 ]
@@ -174,6 +182,10 @@ METHODS_BINW = [
     ("sun-routeA-lofihifi", "Sun et al. Route A MDN (beta per level: 1/0.14/0.10)"),
     ("spin-pathD-lofihifi", "SPIN dual-flow, Path D"),
     ("npe-noise-lofihifi", "NPE + 11dB noise"),
+    # The same recipe at the Gibbs arms' budget: 980k sims / 800 epochs against 300k /
+    # 400. Kept as its own row rather than replacing the 300k one -- the pair is the
+    # result (budget buys lofi skill and costs hifi calibration), not either point alone.
+    ("npe-noise-980k800-lofihifi", "NPE + 11dB noise, 980k 800ep"),
     ("npe-baseline-lofihifi", "Vanilla NPE"),
 ]
 # The same arms as BINW_OVERRIDE but evaluated at a single scalar w = 1.033, so the two

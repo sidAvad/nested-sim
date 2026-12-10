@@ -63,6 +63,10 @@ METHODS = {
     # It exists to test whether a misspecification-blind baseline converts extra
     # simulation budget into hifi skill, or only into lofi skill.
     "npe-noise-980k-lofihifi": ("cv-dann-sbi", "exp-npe-noise-baseline_nestedsim-lofihifi_cvdannsbi", None),
+    # The matched-budget baseline: 980k sims / 800 epochs, the same budget as every
+    # Gibbs arm, against the roster's 300k / 400ep point. Carries epoch0100..epoch0800
+    # snapshots (--gibbs-epoch does not apply here; use --ckpt-ts <ts> to target one).
+    "npe-noise-980k800-lofihifi": ("cv-dann-sbi", "exp-npe-noise-980k-800ep_nestedsim-lofihifi_cvdannsbi", None),
     "spin-pathD-lofihifi": ("cv-sbi-spin", "exp-v3d_spin_nestedsim-lofihifi_300ksims-3kreal-400ep", None),
     "spin-pathA-lofihifi": ("cv-sbi-spin", "exp-v3d_spin_nestedsim-lofihifi_300ksims-3kreal-400ep", None),
     "npe-gibbs-lofihifi": ("cv-dann-sbi", "exp-gibbs-baseline_nestedsim-lofi_cvdannsbi_300k", None),

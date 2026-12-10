@@ -67,6 +67,13 @@ METHODS = {
     # Gibbs arm, against the roster's 300k / 400ep point. Carries epoch0100..epoch0800
     # snapshots (--gibbs-epoch does not apply here; use --ckpt-ts <ts> to target one).
     "npe-noise-980k800-lofihifi": ("cv-dann-sbi", "exp-npe-noise-980k-800ep_nestedsim-lofihifi_cvdannsbi", None),
+    # Epoch-matched partner for npe-noise-lofihifi (300k / 400ep): the same 980k run at
+    # its epoch0400 snapshot. eval_common.resolve_run_dir is a plain join under
+    # ~/outputs/cv-dann-sbi, and the snapshot dir holds encoder.pt + flow_net.pt with the
+    # same names as a run root, so pointing "run" at the subdirectory loads it directly.
+    # Epoch-matched is NOT step-matched: 400 epochs on 980k is 766k gradient steps
+    # against 234k on 300k.
+    "npe-noise-980k-ep400-lofihifi": ("cv-dann-sbi", "exp-npe-noise-980k-800ep_nestedsim-lofihifi_cvdannsbi/checkpoints/20261209-190745/epoch0400", None),
     "spin-pathD-lofihifi": ("cv-sbi-spin", "exp-v3d_spin_nestedsim-lofihifi_300ksims-3kreal-400ep", None),
     "spin-pathA-lofihifi": ("cv-sbi-spin", "exp-v3d_spin_nestedsim-lofihifi_300ksims-3kreal-400ep", None),
     "npe-gibbs-lofihifi": ("cv-dann-sbi", "exp-gibbs-baseline_nestedsim-lofi_cvdannsbi_300k", None),

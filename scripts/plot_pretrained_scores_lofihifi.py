@@ -56,6 +56,7 @@ METHODS = [
     # 400. Kept as its own row rather than replacing the 300k one -- the pair is the
     # result (budget buys lofi skill and costs hifi calibration), not either point alone.
     ("npe-noise-980k800-lofihifi", "NPE + 11dB noise, 980k 800ep"),
+    ("npe-noise-980k-ep400-lofihifi", "NPE + 11dB noise, 980k ep400"),
     ("npe-baseline-lofihifi", "Vanilla NPE"),
 ]
 # Per-case-tempering roster. The realistic-calibrated runs are the matched arms for
@@ -79,6 +80,7 @@ METHODS_PERCASE = [
     # 400. Kept as its own row rather than replacing the 300k one -- the pair is the
     # result (budget buys lofi skill and costs hifi calibration), not either point alone.
     ("npe-noise-980k800-lofihifi", "NPE + 11dB noise, 980k 800ep"),
+    ("npe-noise-980k-ep400-lofihifi", "NPE + 11dB noise, 980k ep400"),
     ("spin-pathD-lofihifi", "SPIN dual-flow, Path D"),
     ("npe-baseline-lofihifi", "Vanilla NPE"),
 ]
@@ -186,6 +188,7 @@ METHODS_BINW = [
     # 400. Kept as its own row rather than replacing the 300k one -- the pair is the
     # result (budget buys lofi skill and costs hifi calibration), not either point alone.
     ("npe-noise-980k800-lofihifi", "NPE + 11dB noise, 980k 800ep"),
+    ("npe-noise-980k-ep400-lofihifi", "NPE + 11dB noise, 980k ep400"),
     ("npe-baseline-lofihifi", "Vanilla NPE"),
 ]
 # The same arms as BINW_OVERRIDE but evaluated at a single scalar w = 1.033, so the two

@@ -245,6 +245,11 @@ METHODS_REALW = METHODS_BINW + [
     ("realw-phicondBr29-ep500", "Gibbs NSF ep500, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
     ("realw-phicondB3M-ep500", "Gibbs NSF ep500, v2realcal metric, phi-conditioned, 3M sims"),
     ("realw-phicondB3Mr29-ep500", "Gibbs NSF ep500, v2realcal metric, phi-conditioned, rank-29 Sigma_c, 3M sims"),
+    # ep600: where both 3M runs were stopped. Val NLL was still falling ~0.1/100ep but
+    # the posterior score had flattened (hifi CRPS moved +0.001 over ep500->ep600), the
+    # same pattern the 980k runs showed between ep600 and ep800.
+    ("realw-phicondB3M-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, 3M sims"),
+    ("realw-phicondB3Mr29-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, rank-29 Sigma_c, 3M sims"),
     ("realw-phicondB-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned"),
     ("realw-phicondBr29-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
     ("realw-phicondB3M-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, 3M sims"),
@@ -289,6 +294,8 @@ REALW_OVERRIDE = {
     "realw-phicondBr29-ep500": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep500"),
     "realw-phicondB3M-ep500": ("npe-gibbs-v2realcal-phicond-3M-lofihifi", "wreal248_ep500"),
     "realw-phicondB3Mr29-ep500": ("npe-gibbs-v2realcal-phicond-r29-3M-lofihifi", "wreal248_ep500"),
+    "realw-phicondB3M-ep600": ("npe-gibbs-v2realcal-phicond-3M-lofihifi", "wreal248_ep600"),
+    "realw-phicondB3Mr29-ep600": ("npe-gibbs-v2realcal-phicond-r29-3M-lofihifi", "wreal248_ep600"),
     "realw-phicondB-ep600": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep600"),
     "realw-phicondBr29-ep600": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep600"),
     "realw-phicondB3M-ep200": ("npe-gibbs-v2realcal-phicond-3M-lofihifi", "wreal248_ep200"),

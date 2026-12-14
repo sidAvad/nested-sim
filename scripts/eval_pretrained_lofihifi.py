@@ -196,6 +196,12 @@ METHODS = {
     # 980k runs is not step-matching them.
     "npe-gibbs-v2realcal-phicond-r29-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-r29-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-153339"),
     "npe-gibbs-v2realcal-phicond-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-153344"),
+    # The phi-CNN pair: identical to the phicond-3M runs above except that phi is passed
+    # through a 1-D CNN over its basis-coefficient axis instead of going to the
+    # conditioner raw. Still inside the phi subspace, so unlike --cond-mode encoder they
+    # cannot read the noiseless complement. Both ran the full 800 epochs.
+    "npe-gibbs-v2realcal-phicnn-r29-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicnn-r29-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261210-112754"),
+    "npe-gibbs-v2realcal-phicnn-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicnn-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261210-112854"),
     # Batch-scaling control: phicond-c10's recipe at 980k sims with only --batch-size
     # 2048 and --lr 4e-4 changed (linear lr scaling off BS 512 / 1e-4). Reached ep800 in
     # 6.9h against 19.6h, so the question this answers is whether the posterior survives

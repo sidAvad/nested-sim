@@ -430,8 +430,10 @@ def main():
         import eval_gibbs_sweep as eg  # noqa: E402
         # w_embed.pt pickles whichever conditioner the run used, from train_gibbs_npe's
         # __main__: WEmbed for --w-cond concat, WFiLM for --w-cond film.
-        from train_gibbs_npe import WEmbed, WFiLM  # noqa: E402
-        for _c in (WEmbed, WFiLM):
+        # PhiCNN joins them for --phi-encoder runs: phi_encoder.pt is a whole pickled
+        # module, so its class has to resolve under __main__ here the same way.
+        from train_gibbs_npe import WEmbed, WFiLM, PhiCNN  # noqa: E402
+        for _c in (WEmbed, WFiLM, PhiCNN):
             setattr(sys.modules["__main__"], _c.__name__, _c)
         # --flow-arch mdn pickles WPassthrough as its w_embed and a ConditionalMDN as its
         # flow, both from train_gibbs_npe's __main__, so both names must resolve here too

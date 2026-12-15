@@ -58,6 +58,12 @@ METHODS = [
     ("npe-noise-980k800-lofihifi", "NPE + 11dB noise, 980k 800ep"),
     ("npe-noise-980k-ep400-lofihifi", "NPE + 11dB noise, 980k ep400"),
     ("npe-baseline-lofihifi", "Vanilla NPE"),
+    # The 3M plain-NPE ablation pair, one variable apart (no noise vs 6.08 dB on the
+    # waves) on an otherwise identical bounded-NSF / Lipschitz-encoder recipe. Scored at
+    # best_val because both runs diverged irrecoverably afterwards, so these are ep237
+    # and ep275 against the 800-epoch arms above -- not budget-matched to them.
+    ("npe-plain-clean-3M-lofihifi", "NPE clean, 3M ep237"),
+    ("npe-plain-6db-3M-lofihifi", "NPE + 6.08dB noise, 3M ep275"),
 ]
 # Per-case-tempering roster. The realistic-calibrated runs are the matched arms for
 # these test sets, so the four tempering choices are shown for each of its two
@@ -364,6 +370,10 @@ SUFFIX_OVERRIDE = {
     "npe-gibbs-v2realcal-lofihifi": ("npe-gibbs-v2realcal-lofihifi", ""),
     "npe-gibbs-v2realcal-ep400": ("npe-gibbs-v2realcal-lofihifi", "ep400"),
     "sun-routeA-cleanpairs": ("sun-routeA-cleanpairs", "beta1"),
+    # written untagged: proper scores are computed inline now, so there is no __scored
+    # sibling to point at
+    "npe-plain-clean-3M-lofihifi": ("npe-plain-clean-3M-lofihifi", ""),
+    "npe-plain-6db-3M-lofihifi": ("npe-plain-6db-3M-lofihifi", ""),
 }
 
 

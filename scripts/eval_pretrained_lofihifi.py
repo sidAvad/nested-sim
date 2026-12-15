@@ -212,6 +212,17 @@ METHODS = {
     # rank-32 Sigma_c (cor_r29_full_realpt, unprojected, refit at d_eff 180) on the
     # real-patient metric with the wide window: the one-variable test of the correction.
     "npe-gibbs-realptcal-r32wide-lofihifi": ("cv-dann-sbi", "exp-gibbs-realptcal-r32wide_nestedsim-lofi_cvdannsbi-bnsf800", None),
+    # The 3M plain-NPE ablation pair: same bounded-NSF head, same Lipschitz encoder
+    # (sn_ceiling 10), same 2.985M sims, BS 2048, lr 4e-4 -- differing only in the
+    # observation noise (none vs per-case 6.08 dB on the waves). Both diverged
+    # irrecoverably mid-run (clean at ep241, 6 dB at ep280), so these point at best_val
+    # rather than a round epoch: ep237 and ep275 respectively. The timestamp matters for
+    # the 6 dB arm -- its later checkpoint dirs are post-divergence resumes whose
+    # best_val is a collapsed network, and resolve_gibbs_ckpt would take the last.
+    # The checkpoint_ts carries a "/best_val" suffix: it is joined under checkpoints/, so
+    # a relative subpath selects the best-val snapshot without a new flag.
+    "npe-plain-clean-3M-lofihifi": ("cv-dann-sbi", "exp-npe-clean-enc-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261214-112632/best_val"),
+    "npe-plain-6db-3M-lofihifi": ("cv-dann-sbi", "exp-npe-noise-6db-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261215-002636/best_val"),
 }
 
 # Per-level Gibbs tolerance, truth-anchored: one lofi simulation at the known theta, so
@@ -426,7 +437,7 @@ def main():
             print(f"  marginalising over w: {a.marginalise_w} Gamma({q_dof/2:g}, rate) "
                   f"draws per case (rel. spread {np.sqrt(2/q_dof):.1%})")
 
-    if a.method.startswith("npe-gibbs"):
+    if a.method.startswith(("npe-gibbs", "npe-plain")):
         import eval_gibbs_sweep as eg  # noqa: E402
         # w_embed.pt pickles whichever conditioner the run used, from train_gibbs_npe's
         # __main__: WEmbed for --w-cond concat, WFiLM for --w-cond film.
@@ -463,10 +474,13 @@ def main():
                     f"metric has d_eff={ck_deff}. Per-case w is in its own metric's "
                     f"units (w is defined by E||r||^2_M = d_eff/w), so the two are not "
                     f"interchangeable -- rebuild the table under this metric.")
+        plain = bool(json.load(open(gibbs_ckpt / "gibbs_metric.json")).get("plain_npe"))
         w_for = lambda s_: clamp_w_to_window(  # noqa: E731
             a.gibbs_w if a.gibbs_w else w_truth_for(s_, gibbs_ckpt), gibbs_ckpt)
 
         def logw_for(s_):
+            if plain:
+                return 0.0
             if pcw is None or s_ not in pcw:
                 return np.log(w_for(s_)[0])
             if a.marginalise_w and s_ in pcw_rate:

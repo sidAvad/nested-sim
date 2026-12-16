@@ -258,6 +258,7 @@ METHODS_REALW = METHODS_BINW + [
     # same pattern the 980k runs showed between ep600 and ep800.
     ("realw-phicondB3M-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, 3M sims"),
     ("realw-phicondB3Mr29-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, rank-29 Sigma_c, 3M sims"),
+    ("sun-routeA-3M-lofihifi", "Sun et al. Route A MDN, 3M sims"),
     ("realw-phicondB-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned"),
     ("realw-phicondBr29-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
     ("realw-phicondB3M-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, 3M sims"),
@@ -287,6 +288,7 @@ REALW_OVERRIDE = {
     "realw-phicondBr29-ep400": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep400"),
     "realw-phicondBr29-ep800": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep800"),
     "sun-routeA-lofihifi": ("sun-routeA-lofihifi", "wreal248"),
+    "sun-routeA-3M-lofihifi": ("sun-routeA-3M-lofihifi", "wreal248"),
     "realw-phicondA-ep100": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep100"),
     "realw-phicondA-ep500": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep500"),
     "realw-phicondA-ep800": ("npe-gibbs-phicond-c10-lofihifi", "wreal248_ep800"),

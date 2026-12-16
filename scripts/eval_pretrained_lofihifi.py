@@ -97,6 +97,10 @@ METHODS = {
     # repo is the source of eval_common (PARAM_KEYS_INFER, load_stats) only; the MDN itself
     # comes from cv-dann-sbi-gibbs/baselines/sun_routeA via routeA_infer.
     "sun-routeA-lofihifi": ("cv-dann-sbi", "exp-sun-routeA_nestedsim-lofi_mdn-w1024", None),
+    # The same Route A recipe at 2.985M sims, the data scale the 3M Gibbs arms use. Its
+    # score net needed lr 5e-4 rather than 1e-3: at 1e-3 it collapsed to the trivial
+    # zero-score solution (loss ~1.0) at ep26.
+    "sun-routeA-3M-lofihifi": ("cv-dann-sbi", "exp-sun-routeA-3M_nestedsim-lofi_mdn", None),
     # Route A with upstream's own RouteA_NPE.py call-site MDN arch (9 components,
     # 3 layers, batch 128, 500 ep) on the same w1024 pairs.
     "sun-routeA-callsite": ("cv-dann-sbi", "exp-sun-routeA_nestedsim-lofi_mdn-w1024-callsite", None),

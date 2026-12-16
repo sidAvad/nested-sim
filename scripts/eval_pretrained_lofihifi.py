@@ -200,6 +200,14 @@ METHODS = {
     # 980k runs is not step-matching them.
     "npe-gibbs-v2realcal-phicond-r29-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-r29-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-153339"),
     "npe-gibbs-v2realcal-phicond-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-153344"),
+    # The annealed reruns of that same 3M pair: BS 2048, lr 4e-4 with cosine decay over
+    # 300 epochs, matching the plain-NPE arms' recipe. Both ended converged (since_best
+    # 3 and 7, best_val at ep297/ep293), so ep300 and best_val are the same network to
+    # within noise; score at --gibbs-epoch 300. val_nll is NOT the readout here -- the
+    # Gibbs noise floors the likelihood near 34.5, so these sit at 33.21 and 34.70
+    # regardless of posterior quality.
+    "npe-gibbs-v2realcal-phicond-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-100440"),
+    "npe-gibbs-v2realcal-phicond-r29-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-r29-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-100440"),
     # The phi-CNN pair: identical to the phicond-3M runs above except that phi is passed
     # through a 1-D CNN over its basis-coefficient axis instead of going to the
     # conditioner raw. Still inside the phi subspace, so unlike --cond-mode encoder they

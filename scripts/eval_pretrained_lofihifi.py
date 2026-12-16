@@ -243,6 +243,12 @@ METHODS = {
     # supervisor resumed through, so its timestamp is pinned here too.
     "npe-plain-clean-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-clean-enc-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261215-114713/best_val"),
     "npe-plain-6db-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-6db-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261215-125233/best_val"),
+    # The noise ladder's third rung, same cos300 recipe: 3 dB, i.e. roughly twice the
+    # 6.08 dB arm's noise amplitude. Ended converged with best_val at ep300 itself
+    # (since_best 0), so best_val and the final weights are the same network. Note val
+    # NLL rises with noise across this ladder (-15.67 clean, 3.21 at 6 dB, 5.92 at 3 dB)
+    # purely because noisier data has higher entropy -- it is not a quality ordering.
+    "npe-plain-3db-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-3db-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-101147/best_val"),
 }
 
 # Per-level Gibbs tolerance, truth-anchored: one lofi simulation at the known theta, so

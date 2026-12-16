@@ -223,6 +223,14 @@ METHODS = {
     # a relative subpath selects the best-val snapshot without a new flag.
     "npe-plain-clean-3M-lofihifi": ("cv-dann-sbi", "exp-npe-clean-enc-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261214-112632/best_val"),
     "npe-plain-6db-3M-lofihifi": ("cv-dann-sbi", "exp-npe-noise-6db-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261215-002636/best_val"),
+    # The annealed reruns of the same two recipes: cosine lr over 300 epochs, which ends
+    # converged (val moves ~0.004/epoch over the last five) instead of leaving its basin.
+    # Both pass the constant-lr arms' pre-divergence best, so these are the checkpoints the
+    # roster carries; the two above are kept so the annealing comparison stays scoreable.
+    # The 6 dB arm's first checkpoint dir holds only an ep40 snapshot from a CUDA fault the
+    # supervisor resumed through, so its timestamp is pinned here too.
+    "npe-plain-clean-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-clean-enc-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261215-114713/best_val"),
+    "npe-plain-6db-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-6db-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261215-125233/best_val"),
 }
 
 # Per-level Gibbs tolerance, truth-anchored: one lofi simulation at the known theta, so

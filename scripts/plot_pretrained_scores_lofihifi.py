@@ -64,6 +64,8 @@ METHODS = [
     # and ep275 against the 800-epoch arms above -- not budget-matched to them.
     ("npe-plain-clean-3M-lofihifi", "NPE clean, 3M ep237"),
     ("npe-plain-6db-3M-lofihifi", "NPE + 6.08dB noise, 3M ep275"),
+    ("npe-plain-clean-3M-cos300-lofihifi", "NPE clean, 3M cos300"),
+    ("npe-plain-6db-3M-cos300-lofihifi", "NPE + 6.08dB noise, 3M cos300"),
 ]
 # Per-case-tempering roster. The realistic-calibrated runs are the matched arms for
 # these test sets, so the four tempering choices are shown for each of its two
@@ -374,6 +376,8 @@ SUFFIX_OVERRIDE = {
     # sibling to point at
     "npe-plain-clean-3M-lofihifi": ("npe-plain-clean-3M-lofihifi", ""),
     "npe-plain-6db-3M-lofihifi": ("npe-plain-6db-3M-lofihifi", ""),
+    "npe-plain-clean-3M-cos300-lofihifi": ("npe-plain-clean-3M-cos300-lofihifi", ""),
+    "npe-plain-6db-3M-cos300-lofihifi": ("npe-plain-6db-3M-cos300-lofihifi", ""),
 }
 
 

@@ -267,6 +267,10 @@ METHODS_REALW = METHODS_BINW + [
     ("realw-phicondB3Mr29-cos300", "Gibbs NSF cos300, v2realcal metric, phi-conditioned, rank-29 Sigma_c, 3M sims"),
     ("realw-phicondB3M-h512-cos300", "Gibbs NSF cos300, v2realcal metric, phi-conditioned, 3M sims, hidden 512"),
     ("sun-routeA-3M-lofihifi", "Sun et al. Route A MDN, 3M sims"),
+    # The 980k partner, same recipe and the same matched beta, for the data-scale pair in
+    # method_roster.COMPARE. Its own eval dir (sun-routeA-lofihifi__wreal248) already
+    # existed; only this row was missing, so the 980k Route A never reached the csv.
+    ("sun-routeA-lofihifi", "Sun et al. Route A MDN, 980k sims"),
     ("realw-phicondB-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned"),
     ("realw-phicondBr29-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
     ("realw-phicondB3M-ep200", "Gibbs NSF ep200, v2realcal metric, phi-conditioned, 3M sims"),

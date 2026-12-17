@@ -208,6 +208,10 @@ METHODS = {
     # regardless of posterior quality.
     "npe-gibbs-v2realcal-phicond-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-100440"),
     "npe-gibbs-v2realcal-phicond-r29-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-r29-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-100440"),
+    # The capacity probe: the cos300 plain recipe with --nsf-hidden 512 instead of 256,
+    # i.e. 12.11M flow parameters against 3.96M at the true cond_dim of 172. Its only
+    # honest comparator is the cos300 plain arm -- same data, epochs, lr schedule and w.
+    "npe-gibbs-v2realcal-phicond-3M-h512-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-3M-h512-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-180130"),
     # The phi-CNN pair: identical to the phicond-3M runs above except that phi is passed
     # through a 1-D CNN over its basis-coefficient axis instead of going to the
     # conditioner raw. Still inside the phi subspace, so unlike --cond-mode encoder they
@@ -249,6 +253,11 @@ METHODS = {
     # NLL rises with noise across this ladder (-15.67 clean, 3.21 at 6 dB, 5.92 at 3 dB)
     # purely because noisier data has higher entropy -- it is not a quality ordering.
     "npe-plain-3db-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-3db-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-101147/best_val"),
+    # The ladder's fourth rung on the low side of the fitted value: 11 dB, ~0.45x the
+    # 6.08 dB amplitude. This is the matched-recipe partner of the old 980k/800ep 11 dB
+    # baseline, whose score could not be compared against the 6.08 dB arm without also
+    # changing the data scale. Converged with best_val at ep300.
+    "npe-plain-11db-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-11db-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-180213/best_val"),
 }
 
 # Per-level Gibbs tolerance, truth-anchored: one lofi simulation at the known theta, so

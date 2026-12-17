@@ -67,6 +67,7 @@ METHODS = [
     ("npe-plain-clean-3M-cos300-lofihifi", "NPE clean, 3M cos300"),
     ("npe-plain-6db-3M-cos300-lofihifi", "NPE + 6.08dB noise, 3M cos300"),
     ("npe-plain-3db-3M-cos300-lofihifi", "NPE + 3dB noise, 3M cos300"),
+    ("npe-plain-11db-3M-cos300-lofihifi", "NPE + 11dB noise, 3M cos300"),
 ]
 # Per-case-tempering roster. The realistic-calibrated runs are the matched arms for
 # these test sets, so the four tempering choices are shown for each of its two
@@ -264,6 +265,7 @@ METHODS_REALW = METHODS_BINW + [
     # this is the recipe change on its own -- same data, same architecture, same w.
     ("realw-phicondB3M-cos300", "Gibbs NSF cos300, v2realcal metric, phi-conditioned, 3M sims"),
     ("realw-phicondB3Mr29-cos300", "Gibbs NSF cos300, v2realcal metric, phi-conditioned, rank-29 Sigma_c, 3M sims"),
+    ("realw-phicondB3M-h512-cos300", "Gibbs NSF cos300, v2realcal metric, phi-conditioned, 3M sims, hidden 512"),
     ("sun-routeA-3M-lofihifi", "Sun et al. Route A MDN, 3M sims"),
     ("realw-phicondB-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned"),
     ("realw-phicondBr29-ep600", "Gibbs NSF ep600, v2realcal metric, phi-conditioned, rank-29 Sigma_c (10 bins, concat w)"),
@@ -314,6 +316,7 @@ REALW_OVERRIDE = {
     "realw-phicondB3Mr29-ep600": ("npe-gibbs-v2realcal-phicond-r29-3M-lofihifi", "wreal248_ep600"),
     "realw-phicondB3M-cos300": ("npe-gibbs-v2realcal-phicond-3M-cos300-lofihifi", "wreal248_ep300"),
     "realw-phicondB3Mr29-cos300": ("npe-gibbs-v2realcal-phicond-r29-3M-cos300-lofihifi", "wreal248_ep300"),
+    "realw-phicondB3M-h512-cos300": ("npe-gibbs-v2realcal-phicond-3M-h512-cos300-lofihifi", "wreal248_ep300"),
     "realw-phicondB-ep600": ("npe-gibbs-v2realcal-phicond-c10-lofihifi", "wreal248_ep600"),
     "realw-phicondBr29-ep600": ("npe-gibbs-v2realcal-phicond-r29-lofihifi", "wreal248_ep600"),
     "realw-phicondB3M-ep200": ("npe-gibbs-v2realcal-phicond-3M-lofihifi", "wreal248_ep200"),
@@ -389,6 +392,7 @@ SUFFIX_OVERRIDE = {
     "npe-plain-clean-3M-cos300-lofihifi": ("npe-plain-clean-3M-cos300-lofihifi", ""),
     "npe-plain-6db-3M-cos300-lofihifi": ("npe-plain-6db-3M-cos300-lofihifi", ""),
     "npe-plain-3db-3M-cos300-lofihifi": ("npe-plain-3db-3M-cos300-lofihifi", ""),
+    "npe-plain-11db-3M-cos300-lofihifi": ("npe-plain-11db-3M-cos300-lofihifi", ""),
 }
 
 

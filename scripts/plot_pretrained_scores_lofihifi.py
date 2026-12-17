@@ -212,7 +212,12 @@ METHODS_BINW = [
 # Path D, NPE+noise, Vanilla NPE) are unaffected and resolve to their own directories.
 # The phi-conditioned pair is realw-only: it has no per-bin or w=1.033 evals, so it goes
 # in its own list rather than METHODS_BINW, which the binw and binwscalar rosters share.
-METHODS_REALW = METHODS_BINW + [
+# METHODS_BINW's Route A row is dropped here and re-added below with a label that says
+# what the realw roster actually evaluates. REALW_OVERRIDE redirects that key to the
+# wreal248 eval (beta matched to w=2.48), so inheriting the binw label -- "beta per
+# level: 1/0.14/0.10" -- would put a name on the row that contradicts its own numbers,
+# and adding a second row for the same eval would duplicate it.
+METHODS_REALW = [_m for _m in METHODS_BINW if _m[0] != "sun-routeA-lofihifi"] + [
     ("realw-phicondA-ep100", "Gibbs NSF ep100, real-pt metric, phi-conditioned"),
     ("realw-phicondA-ep500", "Gibbs NSF ep500, real-pt metric, phi-conditioned"),
     ("realw-phicondA-ep800", "Gibbs NSF ep800, real-pt metric, phi-conditioned"),

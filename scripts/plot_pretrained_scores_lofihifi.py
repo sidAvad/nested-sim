@@ -68,6 +68,10 @@ METHODS = [
     ("npe-plain-6db-3M-cos300-lofihifi", "NPE + 6.08dB noise, 3M cos300"),
     ("npe-plain-3db-3M-cos300-lofihifi", "NPE + 3dB noise, 3M cos300"),
     ("npe-plain-11db-3M-cos300-lofihifi", "NPE + 11dB noise, 3M cos300"),
+    ("npe-plain-16db-3M-cos300-lofihifi", "NPE + 16dB noise, 3M cos300"),
+    ("npe-plain-clean-980k-cos300-lofihifi", "NPE clean, 980k cos300"),
+    ("npe-plain-6db-980k-cos300-lofihifi", "NPE + 6.08dB noise, 980k cos300"),
+    ("npe-plain-11db-980k-cos300-lofihifi", "NPE + 11dB noise, 980k cos300"),
 ]
 # Per-case-tempering roster. The realistic-calibrated runs are the matched arms for
 # these test sets, so the four tempering choices are shown for each of its two
@@ -402,6 +406,10 @@ SUFFIX_OVERRIDE = {
     "npe-plain-6db-3M-cos300-lofihifi": ("npe-plain-6db-3M-cos300-lofihifi", ""),
     "npe-plain-3db-3M-cos300-lofihifi": ("npe-plain-3db-3M-cos300-lofihifi", ""),
     "npe-plain-11db-3M-cos300-lofihifi": ("npe-plain-11db-3M-cos300-lofihifi", ""),
+    "npe-plain-16db-3M-cos300-lofihifi": ("npe-plain-16db-3M-cos300-lofihifi", ""),
+    "npe-plain-clean-980k-cos300-lofihifi": ("npe-plain-clean-980k-cos300-lofihifi", ""),
+    "npe-plain-6db-980k-cos300-lofihifi": ("npe-plain-6db-980k-cos300-lofihifi", ""),
+    "npe-plain-11db-980k-cos300-lofihifi": ("npe-plain-11db-980k-cos300-lofihifi", ""),
 }
 
 

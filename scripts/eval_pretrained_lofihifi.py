@@ -258,6 +258,16 @@ METHODS = {
     # baseline, whose score could not be compared against the 6.08 dB arm without also
     # changing the data scale. Converged with best_val at ep300.
     "npe-plain-11db-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-11db-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261216-180213/best_val"),
+    # 16 dB: the ladder's mildest rung, probing the low-noise side of the 11 dB optimum.
+    "npe-plain-16db-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-16db-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261217-145849/best_val"),
+    # The 980k partners of the three plain-NPE roster arms, for the data-scale pairs in
+    # method_roster.COMPARE. Architecture-matched to their 3M partners (each prints the
+    # same "encoder cond_dim=128 (E 128 + phi 0 + w 0) [plain NPE, ...]" line); the only
+    # flags that differ are --n-sims and --sim-data-root. The pre-existing 980k 11 dB
+    # arm is NOT these: it came from train_joint.py with a MAF-5 head.
+    "npe-plain-clean-980k-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-clean-enc-980k-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261217-165321/best_val"),
+    "npe-plain-6db-980k-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-6db-980k-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261217-210737/best_val"),
+    "npe-plain-11db-980k-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-11db-980k-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261218-010738/best_val"),
 }
 
 # Per-level Gibbs tolerance, truth-anchored: one lofi simulation at the known theta, so

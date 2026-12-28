@@ -200,6 +200,16 @@ METHODS = {
     # 980k runs is not step-matching them.
     "npe-gibbs-v2realcal-phicond-r29-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-r29-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-153339"),
     "npe-gibbs-v2realcal-phicond-3M-lofihifi": ("cv-dann-sbi", "exp-gibbs-v2realcal-phicond-3M_nestedsim-lofi_cvdannsbi-bnsf800", "20261208-153344"),
+    # The same two recipes again, but against a metric estimated on the 802 REAL patients
+    # (exp-gibbs-baseline bnsf400: ell 26.1327, k_t 44, d_eff 180, w_hat 7.5539) instead
+    # of the hifi stand-in. A retrain, not a re-evaluation: under --cond-mode phi the
+    # network input IS the M-projection, so cond_dim is 196 here against 172 there and the
+    # weights do not transfer. These are the arms whose deployment w (7.5539, or 2.48 if
+    # bias-corrected) is finally in their own metric's units. "r32" not "r29": the
+    # correction matched to this metric is cor_r29_full_realpt.npz, whose U is (180, 32)
+    # -- the filename misstates the rank, the _realpt suffix is what identifies the metric.
+    "npe-gibbs-realcal802-phicond-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-realcal802-phicond-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261225-150551"),
+    "npe-gibbs-realcal802-phicond-r32-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-realcal802-phicond-r32-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261225-225335"),
     # The annealed reruns of that same 3M pair: BS 2048, lr 4e-4 with cosine decay over
     # 300 epochs, matching the plain-NPE arms' recipe. Both ended converged (since_best
     # 3 and 7, best_val at ep297/ep293), so ep300 and best_val are the same network to

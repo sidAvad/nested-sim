@@ -221,7 +221,11 @@ METHODS = {
     # The no-shape control: isotropic sigma=0.2247 on all 809 coordinates, scalars
     # included, fitted to the same real NN residuals the metric was. Plain NPE, so
     # cond_dim 128 and no w channel.
-    "npe-noise-iso0225-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-iso0225-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261228-171924"),
+    # Key is npe-plain-*, not npe-noise-*: the eval dispatches the train_gibbs_npe
+    # checkpoint loader on the npe-gibbs/npe-plain prefixes, while npe-noise-* is reserved
+    # for the older flat-checkpoint runs from train_joint.py. The RUN directory keeps its
+    # exp-npe-noise-iso0225 name, which matches the hifi NPE+noise family.
+    "npe-plain-iso0225-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-iso0225-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261228-171924"),
     # The annealed reruns of that same 3M pair: BS 2048, lr 4e-4 with cosine decay over
     # 300 epochs, matching the plain-NPE arms' recipe. Both ended converged (since_best
     # 3 and 7, best_val at ep297/ep293), so ep300 and best_val are the same network to

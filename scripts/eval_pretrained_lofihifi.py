@@ -210,6 +210,18 @@ METHODS = {
     # -- the filename misstates the rank, the _realpt suffix is what identifies the metric.
     "npe-gibbs-realcal802-phicond-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-realcal802-phicond-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261225-150551"),
     "npe-gibbs-realcal802-phicond-r32-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-realcal802-phicond-r32-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261225-225335"),
+    # The realcal802 plain arm with --clean-scalars: waveforms projected and noised in
+    # Gibbs space as before, the 5 scalars passed through exactly. Differs from the plain
+    # arm in that alone. Motivation: the real-vs-sim residual is largest on the scalars
+    # (0.668 vs 0.219), so a metric fitted to it noises them hardest -- and MAP/SV/HR are
+    # what make Rap/Ras near-deterministic in the input. HR in particular is a simulator
+    # INPUT copied into the observation, not a noisy measurement, so noising it is
+    # indefensible on its own terms.
+    "npe-gibbs-realcal802-phicond-cleanscal-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-realcal802-phicond-cleanscal-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261228-174212"),
+    # The no-shape control: isotropic sigma=0.2247 on all 809 coordinates, scalars
+    # included, fitted to the same real NN residuals the metric was. Plain NPE, so
+    # cond_dim 128 and no w channel.
+    "npe-noise-iso0225-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-npe-noise-iso0225-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261228-171924"),
     # The annealed reruns of that same 3M pair: BS 2048, lr 4e-4 with cosine decay over
     # 300 epochs, matching the plain-NPE arms' recipe. Both ended converged (since_best
     # 3 and 7, best_val at ep297/ep293), so ep300 and best_val are the same network to

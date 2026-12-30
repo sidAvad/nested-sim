@@ -217,6 +217,10 @@ METHODS = {
     # what make Rap/Ras near-deterministic in the input. HR in particular is a simulator
     # INPUT copied into the observation, not a noisy measurement, so noising it is
     # indefensible on its own terms.
+    # cleanscal plus --phi-waves-only: phi keeps its 176 wave coefficients and the 5
+    # z-scored scalars are appended raw, so HR reaches the flow for the first time on any
+    # phi-conditioned arm. cond_dim 197. Needed because PVR/SVR go through CO = SV*HR.
+    "npe-gibbs-realcal802-phiwaves-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-realcal802-phiwaves-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261229-155057"),
     "npe-gibbs-realcal802-phicond-cleanscal-3M-cos300-lofihifi": ("cv-dann-sbi", "exp-gibbs-realcal802-phicond-cleanscal-3M-cos300_nestedsim-lofi_cvdannsbi-bnsf300", "20261228-174212"),
     # The no-shape control: isotropic sigma=0.2247 on all 809 coordinates, scalars
     # included, fitted to the same real NN residuals the metric was. Plain NPE, so
